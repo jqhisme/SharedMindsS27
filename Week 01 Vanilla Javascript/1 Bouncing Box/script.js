@@ -22,7 +22,7 @@ function init(){
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
     context = canvas.getContext('2d');
-    context.fillStyle = '#b4cfbb';
+    context.fillStyle = '#fafafa';
     context.fillRect(0, 0, canvas.width, canvas.height);
 
     //input box event listener
@@ -69,7 +69,7 @@ function animate(){
     inputBox.style.top = inputBoxY + 1*inputBoxYDirection + 'px';
 
     // clear the canvas
-    context.fillStyle = '#b4cfbb';
+    context.fillStyle = '#fafafa';
     context.fillRect(0, 0, canvas.width, canvas.height);
 
 
