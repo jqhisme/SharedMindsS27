@@ -114,7 +114,7 @@ async function askWord(word, location) {
         inputBoxDirectionX = 1;
         inputBoxDirectionY = 1;
     } else {
-        drawWord('undefined', location);
+        alert("Error: Could not parse the response. Please try again.");
     }
 }
 

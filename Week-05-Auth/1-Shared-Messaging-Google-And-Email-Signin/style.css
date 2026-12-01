@@ -1,0 +1,6 @@
+#authDiv{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* don't stretch children; size them to their content, left-aligned */
+    background-color: #f0f0f0;
+}

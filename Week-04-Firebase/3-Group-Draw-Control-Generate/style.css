@@ -1,0 +1,19 @@
+
+body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;   
+    align-items: center;  
+}
+
+.canvas-row {
+    display: flex;         
+    gap: 8px;
+    width: 100%;
+    justify-content: center; 
+}
+
+.canvas-row canvas {    
+    width: 48%;      
+    aspect-ratio: 1 / 1;         
+}
