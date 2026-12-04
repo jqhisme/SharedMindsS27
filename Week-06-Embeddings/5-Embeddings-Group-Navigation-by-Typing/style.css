@@ -1,0 +1,43 @@
+.input-field {
+    font-family: Helvetica, sans-serif;
+    font-size: 16px;
+    align-items: center;
+    width: 50%;
+    resize: none;
+    border: none;
+    text-align: center;
+}
+
+#input-field:focus {
+    outline: none;
+}
+
+#main-canvas {
+    display: block;
+    margin: 0 auto;
+    border: 1px solid #ccc;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+}
+
+#reference-container {
+    display: grid;
+    grid-template-columns: 1fr 8fr 1fr;
+    gap: 20px;
+    align-items: top;
+    justify-content: left;
+    width: 80%;
+}
+
+#auth-button{
+    position: absolute;
+    top: 10px;
+    left: 10px;
+}
