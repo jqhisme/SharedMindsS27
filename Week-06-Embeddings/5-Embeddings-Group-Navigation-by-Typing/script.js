@@ -310,7 +310,7 @@ function drawUserCoordinate(position, userName, userColor, bounds){
     ctx.fillText(userName, x + 10, y);
 }
 
-// softmax over cosine similarity -> weighted average of the 2D reference points
+// softmax over cosine similarity weighted average of the 2D reference points
 function mapToSubspace(v, W, ref2D){
     // v is a 1d vector with size 1024, W is a 2d matrix with size n x 1024, ref2D is n x 2
     let W_normalized = W.map(row => divide(row, norm(row))); // normalize each row of W

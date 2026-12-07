@@ -36,13 +36,17 @@ function init(){
     cnv.width = window.innerWidth * 0.8; // 80% of window width
     cnv.height = window.innerHeight * 0.8; // 80% of window height
 
-    referenceField.addEventListener("keydown", (event)=>{
-        if (event.key === "Enter") {
-            // prevent default behavior of adding a new line
-            event.preventDefault();
-            drawReferenceText();
-        }
+    let generateButton = document.getElementById("generate-button");
+    generateButton.addEventListener("click", async () => {
+        drawReferenceText();
     });
+    // referenceField.addEventListener("keydown", (event)=>{
+    //     if (event.key === "Enter") {
+    //         // prevent default behavior of adding a new line
+    //         event.preventDefault();
+    //         drawReferenceText();
+    //     }
+    // });
 
     inputField.addEventListener("input", ()=>{
         clearTimeout(typingTimer);

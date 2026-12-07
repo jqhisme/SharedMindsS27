@@ -29,7 +29,7 @@ body {
 
 #reference-container {
     display: grid;
-    grid-template-columns: 1fr 9fr;
+    grid-template-columns: 1fr 8fr 1fr;
     gap: 20px;
     align-items: top;
     justify-content: left;
