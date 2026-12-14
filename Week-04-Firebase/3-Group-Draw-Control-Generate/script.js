@@ -1,6 +1,6 @@
 // make sure the firebase version matches **13.4.0**
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getFirestore, collection, addDoc, doc,setDoc,onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getFirestore, collection, addDoc, doc,setDoc,onSnapshot, deleteDoc, getDocs } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyDOnEkF5egFIYfV6GFwGXsE58XqHEycYBk",
@@ -125,6 +125,18 @@ function initInterface(){
             drawCtx.stroke();
         });
     });
+
+    let snapButton = document.getElementById("snapButton");
+    snapButton.addEventListener("click", async () => {
+        // randomly remove a trail from the database
+        const snapshot = await getDocs(dbRef);
+        if (snapshot.empty) {
+            console.log("No trails to remove.");
+            return;
+        }
+        const randomDoc = snapshot.docs[Math.floor(Math.random() * snapshot.docs.length)];
+        await deleteDoc(randomDoc.ref);
+    });
 }
 
 async function generateImage(){
@@ -153,7 +165,8 @@ async function generateImage(){
     let response = await fetch(url, payload);
     let output = await response.json();
     let generatedImage = new Image();
-    generatedImage.src = output.output;
+    generatedImage.src = output.output[1]; // array, 0: controlled scribble, 1: generated image
+    console.log("Generated image URL:", output.output[1]);
 
     //draw the generated image on genCanvas
     generatedImage.onload = function() {
@@ -164,8 +177,11 @@ async function generateImage(){
 }
 
 async function animate() {
+    console.log("Generating image...");
     await generateImage();
     // wait for 3 seconds before generating the next image
+
+    console.log("Waiting for 5 seconds before generating the next image...");
     await new Promise(resolve => setTimeout(resolve, 5000));
     requestAnimationFrame(animate);
 }
